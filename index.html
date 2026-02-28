@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для мого Андрюші ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Caveat:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #ffc0cb; /* Ніжно-рожевий фон */
+            font-family: 'Caveat', cursive;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Курсор-сердечко (за бажанням) */
+            cursor: url('https://cur.cursors-4u.net/symbols/sym-9/sym833.cur'), auto;
+        }
+
+        /* АНІМОВАНИЙ ФОН */
+        .bg-wrap {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floating {
+            position: absolute;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.6;
+            color: #d81b60;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(1); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        /* МЕРЕХТЛИВІ БЛИСКІТКИ */
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px white;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        /* ОСНОВНА КАРТКА */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 10px double #d81b60;
+            border-radius: 50px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(216, 27, 96, 0.3);
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            animation: cardWobble 4s ease-in-out infinite;
+        }
+
+        @keyframes cardWobble {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        .frog-icon { font-size: 80px; display: block; margin-bottom: 10px; }
+        
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 26px;
+            color: #d81b60;
+            text-transform: uppercase;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0px #fff;
+            line-height: 1.2;
+        }
+
+        p { font-size: 26px; color: #d81b60; margin-bottom: 30px; font-weight: bold; }
+
+        /* КНОПКА "ЦЬОМ" */
+        .btn-kiss {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 30px;
+            border-radius: 100px;
+            font-family: 'Unbounded', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 0px #880e4f;
+            position: relative;
+            z-index: 20;
+            outline: none;
+        }
+
+        .btn-kiss:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0px #880e4f;
+        }
+
+        /* ЧАСТИНКИ ПОЦІЛУНКІВ */
+        .kiss-particle {
+            position: fixed;
+            font-size: 35px;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 1;
+            /* Початкова точка - центр кнопки */
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ГІГАНТСЬКИЙ НАПИС ЦЬОМ */
+        #big-txt {
+            display: none;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 90px;
+            font-weight: 900;
+            color: #ff0000;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 2000;
+            pointer-events: none;
+            text-shadow: 5px 5px 0px white, -5px -5px 0px white;
+            animation: kissShow 0.8s ease-out forwards;
+        }
+
+        @keyframes kissShow {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wrap" id="bg"></div>
+
+    <div class="card">
+        <span class="frog-icon">🐸🎀🐸</span>
+        <h1>З ДНЕМ НАРОДЖЕННЯ, АНДРЮША!</h1>
+        <p>Ти моє найкраще жабенятко! ❤️</p>
+        
+        <button class="btn-kiss" id="kissBtn">ЦЬОМ! 💋</button>
+    </div>
+
+    <div id="big-txt">ЦЬОМ!</div>
+
+    <script>
+        const bg = document.getElementById('bg');
+        const emojis = ['❤️', '💖', '🐸', '🎀', '✨', '🧁', '🌹'];
+        const kissBtn = document.getElementById('kissBtn');
+        const bigTxt = document.getElementById('big-txt');
+
+        // ІНІЦІАЛІЗАЦІЯ ФОНУ
+        function init() {
+            // Створюємо летючі елементи
+            for(let i=0; i<30; i++) {
+                createEl();
+            }
+            // Створюємо блискітки
+            for(let i=0; i<40; i++) {
+                createSparkle();
+            }
+        }
+
+        function createEl() {
+            const el = document.createElement('div');
+            el.className = 'floating';
+            el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            el.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            el.style.animationDelay = Math.random() * 5 + 's';
+            bg.appendChild(el);
+        }
+
+        function createSparkle() {
+            const s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.animationDelay = Math.random() * 2 + 's';
+            bg.appendChild(s);
+        }
+
+        // ОСНОВНА МАГІЯ (КЛІК НА КНОПКУ)
+        kissBtn.addEventListener('click', (e) => {
+            // 1. Показуємо гігантський напис
+            bigTxt.style.display = 'block';
+            bigTxt.style.animation = 'none'; // Скидаємо анімацію
+            setTimeout(() => { bigTxt.style.animation = ''; }, 10); // Запускаємо заново
+            
+            // Ховаємо напис через секунду
+            setTimeout(() => { bigTxt.style.display = 'none'; }, 1000);
+
+            // 2. Створюємо вибух поцілунків (25 частинок)
+            for(let i=0; i<25; i++) {
+                const p = document.createElement('div');
+                p.className = 'kiss-particle';
+                p.innerHTML = '💋';
+                
+                // Координати кліку (або центру кнопки)
+                const startX = e.clientX || kissBtn.getBoundingClientRect().left + kissBtn.offsetWidth / 2;
+                const startY = e.clientY || kissBtn.getBoundingClientRect().top + kissBtn.offsetWidth / 2;
+
+                p.style.left = startX + 'px';
+                p.style.top = startY + 'px';
+                
+                document.body.appendChild(p);
+
+                // Запускаємо анімацію розльоту через JS Animate API (найнадійніший спосіб)
+                const angle = Math.random() * Math.PI * 2; // Випадковий кут (360 градусів)
+                const velocity = Math.random() * 300 + 100; // Випадкова швидкість
+                const rotate = Math.random() * 1080 - 540; // Випадкове обертання
+
+                const destinationX = Math.cos(angle) * velocity;
+                const destinationY = Math.sin(angle) * velocity;
+
+                // Сама анімація
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${-50% + destinationX}px, ${-50% + destinationY}px) scale(0) rotate(${rotate}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 500 + 800, // Випадкова тривалість 0.8-1.3с
+                    easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)', // Плавне сповільнення
+                    fill: 'forwards'
+                });
+
+                // Видаляємо частинку після анімації
+                setTimeout(() => p.remove(), 1300);
+            }
+        });
+
+        init();
+    </script>
+</body>
+</html>
